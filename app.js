@@ -111,7 +111,7 @@
     }).catch(function () {
       throw new HttpError(0, '서버에 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요.');
     }).then(function (res) {
-      if (res.status === 401) {
+      if (res.status === 401 && !options.skipUnauthorized) {
         handleUnauthorized();
         throw new HttpError(401, '세션이 만료되었습니다. 다시 로그인해 주세요.');
       }
@@ -228,7 +228,7 @@
       return;
     }
     $('#gate-status').textContent = '확인 중…';
-    api('/api/auth/google', { method: 'POST', body: { id_token: response.credential } })
+    api('/api/auth/google', { method: 'POST', body: { id_token: response.credential }, skipUnauthorized: true })
       .then(function (data) {
         saveSession(data);
         showApp();
