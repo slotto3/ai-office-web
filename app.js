@@ -421,7 +421,7 @@
   function scrollToLatest() {
     var stream = $('#room-stream');
     if (!stream) return;
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    stream.scrollTop = stream.scrollHeight;
   }
 
   function updateStatuses() {

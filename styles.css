@@ -68,7 +68,7 @@ button { cursor: pointer; }
 .gate-foot { margin: 18px 0 0; font-size: 12px; color: #9a958a; }
 
 /* ---------------------------------------------------------------- 앱 틀 */
-.app { max-width: 760px; margin: 0 auto; padding: 0 0 12px; }
+.app { display: flex; flex-direction: column; height: 100dvh; max-width: 760px; margin: 0 auto; padding: 0 0 10px; overflow: hidden; }
 
 .topbar {
   display: flex;
@@ -122,8 +122,15 @@ button { cursor: pointer; }
 }
 .tab.is-active { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
-.main { padding: 0 16px; }
-.pane { display: flex; flex-direction: column; gap: 12px; min-height: calc(100dvh - 190px); }
+.main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 0 16px; }
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 4px;
+}
 
 .empty { margin: 18px 4px; color: #9a958a; font-size: 13px; text-align: center; }
 
@@ -143,7 +150,18 @@ button { cursor: pointer; }
 .chip.is-active { border-color: #f2d100; background: #fffbe0; color: #6a5200; font-weight: 600; }
 
 /* ---------------------------------------------------------------- 비서실 지시 */
-.desk-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.desk-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 
 .desk-card {
   background: var(--card);
@@ -173,8 +191,6 @@ button { cursor: pointer; }
 
 /* ---------------------------------------------------------------- 입력창 */
 .composer {
-  position: sticky;
-  bottom: 0;
   margin-top: auto;
   background: var(--card);
   border: 1px solid var(--line);
@@ -245,8 +261,11 @@ button { cursor: pointer; }
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 4px 0 6px;
-  min-height: 200px;
+  padding: 4px 2px 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .row { display: flex; align-items: flex-end; gap: 8px; max-width: 100%; }
@@ -386,7 +405,6 @@ button { cursor: pointer; }
   .topbar { padding: 12px 12px 8px; }
   .tabs { margin: 0 12px 10px; }
   .main { padding: 0 12px; }
-  .pane { min-height: calc(100dvh - 176px); }
   .me-email { max-width: 34vw; }
   .bubble { max-width: 84%; }
   .bubble-text { font-size: 14px; }
